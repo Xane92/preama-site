@@ -236,7 +236,7 @@ export default function HomePage() {
               variants={fadeUp}
               className="font-dm-sans text-forest-green/65 text-sm md:text-base"
             >
-              Portfolio coming soon. Great things take time.
+              A glimpse into what we do.
             </motion.p>
           </motion.div>
 
@@ -245,7 +245,7 @@ export default function HomePage() {
             whileInView="visible"
             viewport={vp}
             variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
           >
             <motion.div
               variants={fadeUp}
@@ -255,7 +255,7 @@ export default function HomePage() {
                 src={img(images, "preama-box.jpg")}
                 alt="Preama Bites meal box"
                 fill
-                sizes="(max-width: 640px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover"
                 unoptimized
               />
@@ -269,7 +269,7 @@ export default function HomePage() {
                 src={img(images, "amara-camera.jpg")}
                 alt="Amara filming with camera"
                 fill
-                sizes="(max-width: 640px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover"
                 unoptimized
               />
@@ -277,28 +277,16 @@ export default function HomePage() {
 
             <motion.div
               variants={fadeUp}
-              className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#1B3A1E] to-[#142B16] flex items-center justify-center group cursor-default"
+              className="relative aspect-[4/3] rounded-2xl overflow-hidden"
             >
-              <div className="absolute inset-0 bg-dark-green/25 group-hover:bg-dark-green/15 transition-colors duration-500" />
-              <div className="relative text-center px-6">
-                <p className="font-dm-sans text-cream/90 text-xs font-semibold tracking-[0.22em] uppercase">
-                  Coming Soon
-                </p>
-                <div className="w-8 h-px bg-cream/40 mx-auto mt-3" />
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={fadeUp}
-              className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#C9A84C] to-[#1B3A1E] flex items-center justify-center group cursor-default"
-            >
-              <div className="absolute inset-0 bg-dark-green/25 group-hover:bg-dark-green/15 transition-colors duration-500" />
-              <div className="relative text-center px-6">
-                <p className="font-dm-sans text-cream/90 text-xs font-semibold tracking-[0.22em] uppercase">
-                  Coming Soon
-                </p>
-                <div className="w-8 h-px bg-cream/40 mx-auto mt-3" />
-              </div>
+              <Image
+                src={img(images, "amara-editing.jpg")}
+                alt="Amara editing at her desk"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover"
+                unoptimized
+              />
             </motion.div>
           </motion.div>
         </div>

@@ -153,7 +153,7 @@ function MenuManager() {
         body: JSON.stringify(menu),
       });
       if (res.ok) {
-        const freshRes = await fetch("/api/menu");
+        const freshRes = await fetch(`/api/menu?t=${Date.now()}`, { cache: "no-store" });
         if (freshRes.ok) {
           const freshData = await freshRes.json();
           setMenu(freshData);
