@@ -39,8 +39,8 @@ const serviceBlocks = [
     ],
     cta: "Book a Session",
     reversed: false,
-    imageFile: "amara-portrait.jpg",
-    imageAlt: "Chef Amara",
+    imageFile: "amara-cooking.jpg",
+    imageAlt: "Chef Amara cooking",
   },
   {
     icon: <VideoIcon />,

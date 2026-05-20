@@ -5,7 +5,8 @@ export interface ImageSlot {
 }
 
 export const IMAGE_SLOTS: ImageSlot[] = [
-  { filename: "amara-portrait.jpg", label: "Portrait", usedOn: "About Page, Services (Chef)" },
+  { filename: "amara-portrait.jpg", label: "Portrait", usedOn: "About Page" },
+  { filename: "amara-cooking.jpg", label: "Cooking", usedOn: "Services (Preama Foods)" },
   { filename: "amara-editing.jpg", label: "Editing Desk", usedOn: "About Page, Services (Video)" },
   { filename: "amara-camera.jpg", label: "Camera Shot", usedOn: "About Page, Services (Support), Home" },
   { filename: "preama-box.jpg", label: "Meal Box", usedOn: "Home, Preama Bites" },
