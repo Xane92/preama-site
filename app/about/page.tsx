@@ -41,7 +41,7 @@ export default function AboutPage() {
             <div className="w-44 h-44 md:w-56 md:h-56 rounded-full relative overflow-hidden shadow-xl shadow-warm-brown/20">
               <Image
                 src="/images/amara-portrait.jpg"
-                alt="Amara — founder of Preama"
+                alt="Amara, founder of Preama"
                 fill
                 sizes="(max-width: 768px) 176px, 224px"
                 className="object-cover"
@@ -102,9 +102,9 @@ export default function AboutPage() {
                 variants={fadeUp}
                 className="font-dm-sans text-base text-warm-brown/75 leading-relaxed mb-6"
               >
-                I&apos;m a multi-disciplinary creative working across culinary
-                arts, food business, video editing, and mobile content creation.
-                I operate as both a creator and a builder — developing
+                We&apos;re a multi-disciplinary creative team working across
+                Preama Foods, video editing, and mobile content creation.
+                We operate as both creators and builders, developing
                 experiences through food and visuals while supporting others in
                 their creative processes.
               </motion.p>
@@ -113,8 +113,8 @@ export default function AboutPage() {
                 variants={fadeUp}
                 className="font-dm-sans text-base text-warm-brown/75 leading-relaxed mb-6"
               >
-                For me, cooking is not just a skill — it is a language of
-                expression and experience. And video is not just editing — it is
+                For us, cooking is not just a skill. It is a language of
+                expression and experience. And video is not just editing. It is
                 giving raw moments the structure they deserve.
               </motion.p>
 
@@ -122,14 +122,14 @@ export default function AboutPage() {
                 variants={fadeUp}
                 className="font-dm-sans text-base text-warm-brown/75 leading-relaxed"
               >
-                Everything I do is rooted in one belief: creativity must be
+                Everything we do is rooted in one belief: creativity must be
                 structured to be sustainable. Whether through a plated dish or a
-                polished video, my goal is the same — to transform raw material
+                polished video, our goal is the same: to transform raw material
                 into something meaningful and refined.
               </motion.p>
             </motion.div>
 
-            {/* Image column — two real stacked images */}
+            {/* Image column, two real stacked images */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -214,7 +214,7 @@ export default function AboutPage() {
                 </h3>
                 <p className="font-dm-sans text-base text-warm-brown/75 leading-relaxed">
                   To build meaningful experiences through food and visual
-                  storytelling — while helping others simplify and elevate their
+                  storytelling, while helping others simplify and elevate their
                   creative process.
                 </p>
               </motion.div>

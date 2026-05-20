@@ -68,10 +68,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-warm-cream/20 text-center">
+        <div className="mt-10 pt-6 border-t border-warm-cream/20 flex items-center justify-between">
           <p className="font-dm-sans text-xs text-warm-cream/60">
             © 2026 Preama. All rights reserved.
           </p>
+          <Link
+            href="/admin"
+            className="font-dm-sans text-xs text-warm-cream/30 hover:text-warm-cream/60 transition-colors duration-200"
+          >
+            Admin
+          </Link>
         </div>
       </div>
     </footer>

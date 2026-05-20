@@ -19,8 +19,8 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Preama — Food. Film. Craft.",
-    template: "%s — Preama",
+    default: "Preama | Food. Film. Craft.",
+    template: "%s | Preama",
   },
   description: "Food. Film. Craft.",
 };

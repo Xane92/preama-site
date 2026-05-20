@@ -45,7 +45,7 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Thanks! Your message has been received. I'll get back to you soon.");
+    alert("Thanks! Your message has been received. We'll get back to you soon.");
     setForm({ name: "", email: "", service: "", message: "" });
   };
 
@@ -75,7 +75,7 @@ export default function ContactPage() {
             variants={fadeUp}
             className="font-dm-sans text-base md:text-lg text-warm-brown/75 mt-6 leading-relaxed"
           >
-            Whether it&apos;s a meal, a video, or a vision — I&apos;d love to
+            Whether it&apos;s a meal, a video, or a vision, we&apos;d love to
             hear from you.
           </motion.p>
         </motion.div>
@@ -86,7 +86,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24">
 
-            {/* ── Direct contact — first on mobile ── */}
+            {/* ── Direct contact, first on mobile ── */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -99,7 +99,7 @@ export default function ContactPage() {
                   Or Reach Out Directly
                 </h2>
 
-                {/* WhatsApp — primary CTA */}
+                {/* WhatsApp, primary CTA */}
                 <a
                   href={siteConfig.whatsappLink}
                   target="_blank"
@@ -143,7 +143,7 @@ export default function ContactPage() {
               </motion.div>
             </motion.div>
 
-            {/* ── Contact form — second on mobile ── */}
+            {/* ── Contact form, second on mobile ── */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -210,7 +210,7 @@ export default function ContactPage() {
                       <option value="" disabled>
                         Select a service…
                       </option>
-                      <option value="culinary">Culinary Services</option>
+                      <option value="culinary">Preama Foods</option>
                       <option value="video">Video Editing &amp; Videography</option>
                       <option value="support">Creator &amp; Brand Support</option>
                       <option value="preama">Preama Bites / Catering</option>
@@ -242,7 +242,7 @@ export default function ContactPage() {
                     name="message"
                     required
                     rows={5}
-                    placeholder="Tell me about your project…"
+                    placeholder="Tell us about your project…"
                     value={form.message}
                     onChange={handleChange}
                     className={`${inputCls} resize-none`}

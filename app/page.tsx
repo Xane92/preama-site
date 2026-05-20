@@ -28,7 +28,7 @@ const vp = { once: true, amount: 0.2 };
 const cards = [
   {
     icon: <UtensilsIcon />,
-    title: "Culinary Artist",
+    title: "Preama Foods",
     description:
       "Nigerian and fusion cuisine, food presentation, recipe development, and culinary storytelling through culture and taste.",
     href: "/services",
@@ -44,7 +44,7 @@ const cards = [
     icon: <SparkleIcon />,
     title: "Preama Bites",
     description:
-      "A food bistro brand centered on thoughtfully prepared meals — where comfort meets craft.",
+      "A food bistro brand centered on thoughtfully prepared meals, where comfort meets craft.",
     href: "/preama-bites",
   },
 ];
@@ -127,7 +127,7 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* ────────────────── WHAT I DO ────────────────────── */}
+      {/* ────────────────── WHAT WE DO ────────────────────── */}
       <section className="py-16 md:py-24 px-4 bg-warm-cream">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -141,7 +141,7 @@ export default function HomePage() {
               variants={fadeUp}
               className="font-playfair text-3xl md:text-4xl text-charcoal mb-4"
             >
-              What I Do
+              What We Do
             </motion.h2>
             <motion.p
               variants={fadeUp}
@@ -202,7 +202,7 @@ export default function HomePage() {
             &ldquo;
           </span>
           <p className="font-playfair text-2xl md:text-3xl lg:text-4xl italic leading-relaxed tracking-wide">
-            Excellence is not accidental — it is built through order, discipline,
+            Excellence is not accidental. It is built through order, discipline,
             and intentional creation.
           </p>
           <span
@@ -234,7 +234,7 @@ export default function HomePage() {
               variants={fadeUp}
               className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
             >
-              Portfolio coming soon — great things take time.
+              Portfolio coming soon. Great things take time.
             </motion.p>
           </motion.div>
 

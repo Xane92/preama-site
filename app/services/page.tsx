@@ -27,25 +27,25 @@ const vp = { once: true, amount: 0.2 };
 const serviceBlocks = [
   {
     icon: <UtensilsIcon />,
-    title: "Culinary Arts",
+    title: "Preama Foods",
     description:
-      "Food is my first language. I create through flavor, texture, and presentation — rooted in Nigerian cuisine and expanded through fusion.",
+      "Food is our first language. We create through flavor, texture, and presentation, rooted in Nigerian cuisine and expanded through fusion.",
     offerings: [
       "Nigerian & Fusion Cuisine",
       "Food Presentation & Plating",
       "Recipe Development",
       "Culinary Storytelling",
     ],
-    cta: "Book a Culinary Session",
+    cta: "Book a Session",
     reversed: false,
-    image: "/images/preama-box.jpg",
-    imageAlt: "Preama Bites curated meal box",
+    image: "/images/amara-portrait.jpg",
+    imageAlt: "Chef Amara",
   },
   {
     icon: <VideoIcon />,
     title: "Video Editing & Videography",
     description:
-      "I turn raw footage into structured, engaging visual stories — helping creators and brands show up with clarity and consistency.",
+      "We turn raw footage into structured, engaging visual stories, helping creators and brands show up with clarity and consistency.",
     offerings: [
       "Short-Form & Long-Form Editing",
       "Mobile Videography",
@@ -61,11 +61,11 @@ const serviceBlocks = [
     icon: <SupportIcon />,
     title: "Creator & Brand Support",
     description:
-      "Behind every great creator is a system that works. I help reduce editing pressure and bring structure to your creative workflow.",
+      "Behind every great creator is a system that works. We help reduce editing pressure and bring structure to your creative workflow.",
     offerings: [
       "Editing Workflow Relief",
       "Post-Production for Videographers",
-      "Visual Storytelling for Small Brands",
+      "Visual Storytelling for Brands",
     ],
     cta: "Let's Simplify Your Workflow",
     reversed: false,
@@ -78,17 +78,17 @@ const personas = [
   {
     title: "Content Creators",
     description:
-      "Overwhelmed by editing? I take that weight off so you can focus on creating.",
+      "Overwhelmed by editing? We take that weight off so you can focus on creating.",
   },
   {
     title: "Mobile Videographers",
     description:
-      "Need reliable post-production? I bring structure and polish to your raw footage.",
+      "Need reliable post-production? We bring structure and polish to your raw footage.",
   },
   {
-    title: "Small Brands",
+    title: "Brands",
     description:
-      "Want consistent visual storytelling? I help you look as good as your work deserves.",
+      "Want consistent visual storytelling? We help you look as good as your work deserves.",
   },
 ];
 
@@ -115,13 +115,13 @@ export default function ServicesPage() {
             variants={fadeUp}
             className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-charcoal leading-tight"
           >
-            What I Bring to the Table
+            What We Bring to the Table
           </motion.h1>
           <motion.p
             variants={fadeUp}
             className="font-dm-sans text-base md:text-lg text-warm-brown/75 mt-6 leading-relaxed max-w-2xl mx-auto"
           >
-            Culinary artistry, visual storytelling, and creative support — all
+            Preama Foods, visual storytelling, and creative support, all
             built on one principle: excellence through intention.
           </motion.p>
         </motion.div>
@@ -217,7 +217,7 @@ export default function ServicesPage() {
         </section>
       ))}
 
-      {/* ─────────────── WHO I WORK WITH ────────────────── */}
+      {/* ─────────────── WHO WE WORK WITH ───────────────── */}
       <section className="py-16 md:py-24 px-4 bg-[#FFF3E8]">
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -231,13 +231,13 @@ export default function ServicesPage() {
               variants={fadeUp}
               className="font-playfair text-3xl md:text-4xl text-charcoal mb-4"
             >
-              Who I Work With
+              Who We Work With
             </motion.h2>
             <motion.p
               variants={fadeUp}
               className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
             >
-              If any of these sound like you — we should talk.
+              If any of these sound like you, we should talk.
             </motion.p>
           </motion.div>
 

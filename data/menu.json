@@ -1,0 +1,136 @@
+[
+  {
+    "id": "rice",
+    "label": "Rice Dishes",
+    "items": [
+      { "name": "3L Jollof Rice", "price": "₦30,000" },
+      { "name": "5L Jollof Rice", "price": "₦50,000" },
+      { "name": "3L Basmati Jollof Rice", "price": "₦35,000" },
+      { "name": "5L Basmati Jollof Rice", "price": "₦55,000" },
+      { "name": "3L Fried Rice", "price": "₦35,000" },
+      { "name": "5L Fried Rice", "price": "₦55,000" },
+      { "name": "3L Basmati Fried Rice", "price": "₦40,000" },
+      { "name": "5L Basmati Fried Rice", "price": "₦65,000" },
+      { "name": "3L Shrimps Fried Rice", "price": "₦45,000" },
+      { "name": "5L Shrimps Fried Rice", "price": "₦75,000" },
+      { "name": "3L Special Fried Rice", "price": "₦65,000" },
+      { "name": "5L Special Fried Rice", "price": "₦110,000" },
+      { "name": "3L Village Rice", "price": "₦50,000" },
+      { "name": "5L Village Rice", "price": "₦65,000" },
+      { "name": "3L Coconut Rice", "price": "₦50,000" },
+      { "name": "3L Ofada Rice", "price": "₦15,000" },
+      { "name": "5L Ofada Rice", "price": "₦25,000" }
+    ]
+  },
+  {
+    "id": "soups-3l",
+    "label": "Soups (3L Bowls)",
+    "items": [
+      { "name": "Eforiro", "price": "₦50,000" },
+      { "name": "Banga Soup", "price": "₦50,000" },
+      { "name": "Okro Soup", "price": "₦50,000" },
+      { "name": "Oha Soup", "price": "₦50,000" },
+      { "name": "Edikaikong Soup", "price": "₦50,000" },
+      { "name": "White Soup", "price": "₦50,000" },
+      { "name": "Bitterleaf Soup", "price": "₦50,000" },
+      { "name": "Afang Soup", "price": "₦55,000" },
+      { "name": "Ogbono Soup", "price": "₦50,000" },
+      { "name": "Egusi Soup", "price": "₦50,000" },
+      { "name": "Regular Seafood Okro", "price": "₦70,000" },
+      { "name": "Premium Seafood Okro", "price": "₦75,000" },
+      { "name": "Fisherman Soup", "price": "₦75,000" },
+      { "name": "Ayamashe", "price": "₦50,000" }
+    ]
+  },
+  {
+    "id": "soups-5l",
+    "label": "Soups (5L Bowls)",
+    "items": [
+      { "name": "Eforiro", "price": "₦90,000" },
+      { "name": "Banga Soup", "price": "₦90,000" },
+      { "name": "Okro Soup", "price": "₦90,000" },
+      { "name": "Oha Soup", "price": "₦90,000" },
+      { "name": "Edikaikong Soup", "price": "₦90,000" },
+      { "name": "White Soup", "price": "₦90,000" },
+      { "name": "Bitterleaf Soup", "price": "₦90,000" },
+      { "name": "Afang Soup", "price": "₦95,000" },
+      { "name": "Ogbono Soup", "price": "₦90,000" },
+      { "name": "Egusi Soup", "price": "₦90,000" },
+      { "name": "Regular Seafood Okro", "price": "₦120,000" },
+      { "name": "Premium Seafood Okro", "price": "₦130,000" },
+      { "name": "Fisherman Soup", "price": "₦130,000" },
+      { "name": "Ayamashe", "price": "₦90,000" }
+    ]
+  },
+  {
+    "id": "stews-3l",
+    "label": "Stews (3L Bowls)",
+    "items": [
+      { "name": "Live-Chicken Stew", "price": "₦55,000" },
+      { "name": "Fresh Fish Stew", "price": "₦55,000" },
+      { "name": "Chicken Stew", "price": "₦50,000" },
+      { "name": "Turkey Stew", "price": "₦55,000" },
+      { "name": "Croaker Stew", "price": "₦50,000" },
+      { "name": "Hake Stew", "price": "₦50,000" },
+      { "name": "Cow-Leg Stew", "price": "₦50,000" },
+      { "name": "Cow-Tail Stew", "price": "₦50,000" },
+      { "name": "Ram Stew", "price": "₦55,000" }
+    ]
+  },
+  {
+    "id": "stews-5l",
+    "label": "Stews (5L Bowls)",
+    "items": [
+      { "name": "Live-Chicken Stew", "price": "₦95,000" },
+      { "name": "Fresh Fish Stew", "price": "₦95,000" },
+      { "name": "Chicken Stew", "price": "₦90,000" },
+      { "name": "Turkey Stew", "price": "₦95,000" },
+      { "name": "Croaker Stew", "price": "₦90,000" },
+      { "name": "Hake Stew", "price": "₦90,000" },
+      { "name": "Cow-Leg Stew", "price": "₦90,000" },
+      { "name": "Cow-Tail Stew", "price": "₦90,000" },
+      { "name": "Ram Stew", "price": "₦95,000" }
+    ]
+  },
+  {
+    "id": "lunch-1",
+    "label": "Lunch Packs (1 Protein)",
+    "items": [
+      { "name": "Smokey Jollof / Beef / Plantain", "price": "₦7,000" },
+      { "name": "Smokey Jollof / Turkey / Plantain", "price": "₦9,000" },
+      { "name": "Smokey Jollof / Chicken / Plantain", "price": "₦8,000" }
+    ]
+  },
+  {
+    "id": "lunch-2",
+    "label": "Lunch Packs (2 Proteins)",
+    "items": [
+      { "name": "Smokey Jollof / Beef / Fish / Plantain", "price": "₦10,000" },
+      { "name": "Smokey Jollof / Fried-Rice / Chicken / Beef / Plantain", "price": "₦10,000" },
+      { "name": "Smokey Jollof / Chicken / Turkey / Plantain", "price": "₦11,000" },
+      { "name": "Smokey Jollof / Turkey / Fish / Plantain", "price": "₦11,500" }
+    ]
+  },
+  {
+    "id": "protein",
+    "label": "Protein & Barbecue",
+    "items": [
+      { "name": "8 Pcs of Turkey", "price": "₦40,000" },
+      { "name": "8 Pcs of Croaker Fish", "price": "₦30,000" },
+      { "name": "8 Pcs of Hake Fish", "price": "₦30,000" },
+      { "name": "10 Pcs of Beef", "price": "₦30,000" },
+      { "name": "8 Pcs of Goat Meat", "price": "₦30,000" },
+      { "name": "8 Pcs of Chicken", "price": "₦30,000" },
+      { "name": "8 Pcs of Ram Meat", "price": "₦35,000" },
+      { "name": "10 Peppered Snails", "price": "₦45,000" },
+      { "name": "1L Peppered Gizzard", "price": "₦30,000" },
+      { "name": "1.5L Gizdodo", "price": "₦40,000" },
+      { "name": "1.5L Asun", "price": "₦50,000" },
+      { "name": "Full Live-Chicken", "price": "₦35,000" },
+      { "name": "3L Peppered Ponmo", "price": "₦25,000" },
+      { "name": "Chicken-Lap BBQ", "price": "₦6,000/pc" },
+      { "name": "Chicken-Cut BBQ", "price": "₦3,000/pc" },
+      { "name": "Turkey BBQ", "price": "₦7,000/pc" }
+    ]
+  }
+]
