@@ -11,7 +11,7 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-warm-brown text-warm-cream">
+    <footer className="bg-forest-green text-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
@@ -19,14 +19,14 @@ export default function Footer() {
             <h3 className="font-playfair text-2xl font-bold mb-2">
               {siteConfig.siteName}
             </h3>
-            <p className="font-dm-sans text-sm text-warm-cream/80">
+            <p className="font-dm-sans text-sm text-cream/80">
               {siteConfig.tagline}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-dm-sans text-xs font-semibold uppercase tracking-widest mb-4 text-soft-gold">
+            <h4 className="font-dm-sans text-xs font-semibold uppercase tracking-widest mb-4 text-light-gold">
               Quick Links
             </h4>
             <ul className="flex flex-col gap-2">
@@ -34,7 +34,7 @@ export default function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="font-dm-sans text-sm text-warm-cream/80 hover:text-soft-gold transition-colors duration-200"
+                    className="font-dm-sans text-sm text-cream/80 hover:text-light-gold transition-colors duration-200"
                   >
                     {label}
                   </Link>
@@ -45,7 +45,7 @@ export default function Footer() {
 
           {/* Social & Contact */}
           <div>
-            <h4 className="font-dm-sans text-xs font-semibold uppercase tracking-widest mb-4 text-soft-gold">
+            <h4 className="font-dm-sans text-xs font-semibold uppercase tracking-widest mb-4 text-light-gold">
               Connect
             </h4>
             <div className="flex gap-3 mb-4">
@@ -62,19 +62,19 @@ export default function Footer() {
                 </svg>
               </SocialLink>
             </div>
-            <p className="font-dm-sans text-sm text-warm-cream/80">
+            <p className="font-dm-sans text-sm text-cream/80">
               {siteConfig.email}
             </p>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-warm-cream/20 flex items-center justify-between">
-          <p className="font-dm-sans text-xs text-warm-cream/60">
+        <div className="mt-10 pt-6 border-t border-cream/20 flex items-center justify-between">
+          <p className="font-dm-sans text-xs text-cream/60">
             © 2026 Preama. All rights reserved.
           </p>
           <Link
             href="/admin"
-            className="font-dm-sans text-xs text-warm-cream/30 hover:text-warm-cream/60 transition-colors duration-200"
+            className="font-dm-sans text-xs text-cream/30 hover:text-cream/60 transition-colors duration-200"
           >
             Admin
           </Link>
@@ -99,7 +99,7 @@ function SocialLink({
       aria-label={label}
       target="_blank"
       rel="noopener noreferrer"
-      className="w-9 h-9 rounded-full border border-warm-cream/30 flex items-center justify-center text-warm-cream/70 hover:border-soft-gold hover:text-soft-gold transition-colors duration-200"
+      className="w-9 h-9 rounded-full border border-cream/30 flex items-center justify-center text-cream/70 hover:border-light-gold hover:text-light-gold transition-colors duration-200"
     >
       {children}
     </a>

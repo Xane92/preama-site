@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSiteImages, img } from "@/hooks/useSiteImages";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -15,6 +15,7 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const images = useSiteImages();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -39,14 +40,11 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 md:h-24 flex items-center justify-between">
         <Link href="/" className="flex items-center shrink-0">
-          <Image
-            src="/images/preama-logo.png"
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={img(images, "preama-logo.png")}
             alt="Preama"
-            height={68}
-            width={0}
-            sizes="(max-width: 768px) 140px, 180px"
             className="h-[52px] md:h-[68px] w-auto"
-            priority
           />
         </Link>
 
@@ -56,10 +54,10 @@ export default function Navbar() {
             <li key={href}>
               <Link
                 href={href}
-                className={`font-dm-sans text-sm font-medium transition-colors duration-200 hover:text-terracotta ${
+                className={`font-dm-sans text-sm font-medium transition-colors duration-200 hover:text-gold ${
                   pathname === href
-                    ? "text-terracotta border-b-2 border-terracotta pb-0.5"
-                    : "text-charcoal"
+                    ? "text-gold border-b-2 border-gold pb-0.5"
+                    : "text-dark-green"
                 }`}
               >
                 {label}
@@ -76,17 +74,17 @@ export default function Navbar() {
           aria-expanded={menuOpen}
         >
           <span
-            className={`block h-0.5 w-6 bg-charcoal transition-transform duration-300 origin-center ${
+            className={`block h-0.5 w-6 bg-dark-green transition-transform duration-300 origin-center ${
               menuOpen ? "rotate-45 translate-y-2" : ""
             }`}
           />
           <span
-            className={`block h-0.5 w-6 bg-charcoal transition-opacity duration-300 ${
+            className={`block h-0.5 w-6 bg-dark-green transition-opacity duration-300 ${
               menuOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`block h-0.5 w-6 bg-charcoal transition-transform duration-300 origin-center ${
+            className={`block h-0.5 w-6 bg-dark-green transition-transform duration-300 origin-center ${
               menuOpen ? "-rotate-45 -translate-y-2" : ""
             }`}
           />
@@ -108,14 +106,14 @@ export default function Navbar() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className={`flex items-center justify-between py-3 font-dm-sans text-base font-medium border-b border-gray-50 last:border-0 transition-colors duration-200 hover:text-terracotta ${
-                      pathname === href ? "text-terracotta" : "text-charcoal"
+                    className={`flex items-center justify-between py-3 font-dm-sans text-base font-medium border-b border-gray-50 last:border-0 transition-colors duration-200 hover:text-gold ${
+                      pathname === href ? "text-gold" : "text-dark-green"
                     }`}
                     onClick={() => setMenuOpen(false)}
                   >
                     {label}
                     {pathname === href && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold" />
                     )}
                   </Link>
                 </li>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import siteConfig from "@/data/siteConfig";
+import { useSiteImages, img } from "@/hooks/useSiteImages";
 
 // ── animation primitives ─────────────────────────────────────────────────────
 
@@ -52,14 +53,15 @@ const cards = [
 // ── page ─────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
+  const images = useSiteImages();
   return (
     <>
       {/* ────────────────────── HERO ────────────────────── */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-warm-cream via-[#fff3e8] to-[#fce6d0] overflow-hidden">
+      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 bg-gradient-to-b from-cream via-[#EDE7D6] to-[#E5DDCA] overflow-hidden">
         {/* subtle background texture rings */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[600px] h-[600px] rounded-full border border-warm-brown/5" />
-          <div className="absolute w-[900px] h-[900px] rounded-full border border-warm-brown/5" />
+          <div className="w-[600px] h-[600px] rounded-full border border-forest-green/5" />
+          <div className="absolute w-[900px] h-[900px] rounded-full border border-forest-green/5" />
         </div>
 
         <motion.div
@@ -70,21 +72,21 @@ export default function HomePage() {
         >
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-terracotta mb-6"
+            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-gold mb-6"
           >
             {siteConfig.siteName}
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
-            className="font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-charcoal leading-tight tracking-tight"
+            className="font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-dark-green leading-tight tracking-tight"
           >
             {siteConfig.tagline}
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-base md:text-xl text-warm-brown/75 max-w-xl mx-auto mt-6 leading-relaxed"
+            className="font-dm-sans text-base md:text-xl text-forest-green/75 max-w-xl mx-auto mt-6 leading-relaxed"
           >
             Transforming raw material into meaningful, refined experiences.
           </motion.p>
@@ -95,13 +97,13 @@ export default function HomePage() {
           >
             <Link
               href="/services"
-              className="bg-terracotta text-white font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-brown transition-colors duration-300 w-full sm:w-auto"
+              className="bg-gold text-dark-green font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-light-gold transition-colors duration-300 w-full sm:w-auto"
             >
               Explore Services
             </Link>
             <Link
               href="/contact"
-              className="border-2 border-warm-brown text-warm-brown font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-brown hover:text-warm-cream transition-colors duration-300 w-full sm:w-auto"
+              className="border-2 border-forest-green text-forest-green font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-forest-green hover:text-cream transition-colors duration-300 w-full sm:w-auto"
             >
               Get in Touch
             </Link>
@@ -118,7 +120,7 @@ export default function HomePage() {
           <motion.span
             animate={{ y: [0, 6, 0] }}
             transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-            className="text-warm-brown/40"
+            className="text-forest-green/40"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -128,7 +130,7 @@ export default function HomePage() {
       </section>
 
       {/* ────────────────── WHAT WE DO ────────────────────── */}
-      <section className="py-16 md:py-24 px-4 bg-warm-cream">
+      <section className="py-16 md:py-24 px-4 bg-cream">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -139,13 +141,13 @@ export default function HomePage() {
           >
             <motion.h2
               variants={fadeUp}
-              className="font-playfair text-3xl md:text-4xl text-charcoal mb-4"
+              className="font-playfair text-3xl md:text-4xl text-dark-green mb-4"
             >
               What We Do
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
+              className="font-dm-sans text-forest-green/65 text-sm md:text-base"
             >
               Three disciplines. One creative vision.
             </motion.p>
@@ -164,18 +166,18 @@ export default function HomePage() {
                   <motion.div
                     whileHover={{ y: -8 }}
                     transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                    className="h-full p-8 rounded-2xl border border-warm-brown/15 bg-white hover:border-soft-gold hover:shadow-2xl hover:shadow-warm-brown/10 transition-colors duration-300"
+                    className="h-full p-8 rounded-2xl border border-forest-green/15 bg-white hover:border-light-gold hover:shadow-2xl hover:shadow-forest-green/10 transition-colors duration-300"
                   >
-                    <div className="w-14 h-14 rounded-xl bg-warm-cream flex items-center justify-center text-warm-brown group-hover:text-soft-gold transition-colors duration-300 mb-6">
+                    <div className="w-14 h-14 rounded-xl bg-cream flex items-center justify-center text-forest-green group-hover:text-light-gold transition-colors duration-300 mb-6">
                       {card.icon}
                     </div>
-                    <h3 className="font-playfair text-xl text-charcoal mb-3 group-hover:text-warm-brown transition-colors duration-300">
+                    <h3 className="font-playfair text-xl text-dark-green mb-3 group-hover:text-forest-green transition-colors duration-300">
                       {card.title}
                     </h3>
-                    <p className="font-dm-sans text-sm text-warm-brown/65 leading-relaxed">
+                    <p className="font-dm-sans text-sm text-forest-green/65 leading-relaxed">
                       {card.description}
                     </p>
-                    <p className="font-dm-sans text-xs text-soft-gold font-semibold mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 tracking-wide">
+                    <p className="font-dm-sans text-xs text-light-gold font-semibold mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 tracking-wide">
                       Learn more →
                     </p>
                   </motion.div>
@@ -192,12 +194,12 @@ export default function HomePage() {
         whileInView="visible"
         viewport={vp}
         variants={fadeUp}
-        className="bg-charcoal text-warm-cream py-16 md:py-24 px-4"
+        className="bg-dark-green text-cream py-16 md:py-24 px-4"
       >
         <div className="max-w-4xl mx-auto text-center">
           <span
             aria-hidden
-            className="font-playfair text-7xl text-soft-gold/30 leading-none block mb-2 select-none"
+            className="font-playfair text-7xl text-light-gold/30 leading-none block mb-2 select-none"
           >
             &ldquo;
           </span>
@@ -207,7 +209,7 @@ export default function HomePage() {
           </p>
           <span
             aria-hidden
-            className="font-playfair text-7xl text-soft-gold/30 leading-none block mt-2 select-none"
+            className="font-playfair text-7xl text-light-gold/30 leading-none block mt-2 select-none"
           >
             &rdquo;
           </span>
@@ -215,7 +217,7 @@ export default function HomePage() {
       </motion.section>
 
       {/* ────────────────── FEATURED WORK ────────────────── */}
-      <section className="py-16 md:py-24 px-4 bg-warm-cream">
+      <section className="py-16 md:py-24 px-4 bg-cream">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -226,13 +228,13 @@ export default function HomePage() {
           >
             <motion.h2
               variants={fadeUp}
-              className="font-playfair text-3xl md:text-4xl text-charcoal mb-4"
+              className="font-playfair text-3xl md:text-4xl text-dark-green mb-4"
             >
               Selected Work
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
+              className="font-dm-sans text-forest-green/65 text-sm md:text-base"
             >
               Portfolio coming soon. Great things take time.
             </motion.p>
@@ -250,11 +252,12 @@ export default function HomePage() {
               className="relative aspect-[4/3] rounded-2xl overflow-hidden"
             >
               <Image
-                src="/images/preama-box.jpg"
+                src={img(images, "preama-box.jpg")}
                 alt="Preama Bites meal box"
                 fill
                 sizes="(max-width: 640px) 100vw, 50vw"
                 className="object-cover"
+                unoptimized
               />
             </motion.div>
 
@@ -263,37 +266,38 @@ export default function HomePage() {
               className="relative aspect-[4/3] rounded-2xl overflow-hidden"
             >
               <Image
-                src="/images/amara-camera.jpg"
+                src={img(images, "amara-camera.jpg")}
                 alt="Amara filming with camera"
                 fill
                 sizes="(max-width: 640px) 100vw, 50vw"
                 className="object-cover"
+                unoptimized
               />
             </motion.div>
 
             <motion.div
               variants={fadeUp}
-              className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#7a4f3d] to-warm-brown flex items-center justify-center group cursor-default"
+              className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#1B3A1E] to-[#142B16] flex items-center justify-center group cursor-default"
             >
-              <div className="absolute inset-0 bg-charcoal/25 group-hover:bg-charcoal/15 transition-colors duration-500" />
+              <div className="absolute inset-0 bg-dark-green/25 group-hover:bg-dark-green/15 transition-colors duration-500" />
               <div className="relative text-center px-6">
-                <p className="font-dm-sans text-warm-cream/90 text-xs font-semibold tracking-[0.22em] uppercase">
+                <p className="font-dm-sans text-cream/90 text-xs font-semibold tracking-[0.22em] uppercase">
                   Coming Soon
                 </p>
-                <div className="w-8 h-px bg-warm-cream/40 mx-auto mt-3" />
+                <div className="w-8 h-px bg-cream/40 mx-auto mt-3" />
               </div>
             </motion.div>
 
             <motion.div
               variants={fadeUp}
-              className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#c96b4f] to-[#5c3d2e] flex items-center justify-center group cursor-default"
+              className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-[#C9A84C] to-[#1B3A1E] flex items-center justify-center group cursor-default"
             >
-              <div className="absolute inset-0 bg-charcoal/25 group-hover:bg-charcoal/15 transition-colors duration-500" />
+              <div className="absolute inset-0 bg-dark-green/25 group-hover:bg-dark-green/15 transition-colors duration-500" />
               <div className="relative text-center px-6">
-                <p className="font-dm-sans text-warm-cream/90 text-xs font-semibold tracking-[0.22em] uppercase">
+                <p className="font-dm-sans text-cream/90 text-xs font-semibold tracking-[0.22em] uppercase">
                   Coming Soon
                 </p>
-                <div className="w-8 h-px bg-warm-cream/40 mx-auto mt-3" />
+                <div className="w-8 h-px bg-cream/40 mx-auto mt-3" />
               </div>
             </motion.div>
           </motion.div>
@@ -301,7 +305,7 @@ export default function HomePage() {
       </section>
 
       {/* ─────────────────── CTA BANNER ──────────────────── */}
-      <section className="bg-terracotta py-16 md:py-24 px-4 text-center text-white">
+      <section className="bg-forest-green py-16 md:py-24 px-4 text-center text-cream">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -317,7 +321,7 @@ export default function HomePage() {
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-white/80 mt-4 text-base md:text-lg"
+            className="font-dm-sans text-cream/80 mt-4 text-base md:text-lg"
           >
             Let&apos;s talk. Every great project starts with a conversation.
           </motion.p>
@@ -329,13 +333,13 @@ export default function HomePage() {
               href={siteConfig.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-terracotta font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-cream transition-colors duration-300 w-full sm:w-auto"
+              className="bg-gold text-dark-green font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-light-gold transition-colors duration-300 w-full sm:w-auto"
             >
               Chat on WhatsApp
             </a>
             <a
               href={`tel:${siteConfig.phone}`}
-              className="border-2 border-white text-white font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-terracotta transition-colors duration-300 w-full sm:w-auto"
+              className="border-2 border-cream text-cream font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-cream hover:text-forest-green transition-colors duration-300 w-full sm:w-auto"
             >
               Call Now
             </a>

@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
-      <body className="font-dm-sans antialiased bg-warm-cream text-charcoal">
+      <body className="font-dm-sans antialiased bg-cream text-dark-green">
         <Navbar />
         <main className="pt-20 md:pt-24">{children}</main>
         <Footer />

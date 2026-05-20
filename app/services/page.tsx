@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import siteConfig from "@/data/siteConfig";
+import { useSiteImages, img } from "@/hooks/useSiteImages";
 
 // ── animation primitives ─────────────────────────────────────────────────────
 
@@ -38,7 +39,7 @@ const serviceBlocks = [
     ],
     cta: "Book a Session",
     reversed: false,
-    image: "/images/amara-portrait.jpg",
+    imageFile: "amara-portrait.jpg",
     imageAlt: "Chef Amara",
   },
   {
@@ -54,7 +55,7 @@ const serviceBlocks = [
     ],
     cta: "Discuss Your Project",
     reversed: true,
-    image: "/images/amara-editing.jpg",
+    imageFile: "amara-editing.jpg",
     imageAlt: "Amara at her editing desk",
   },
   {
@@ -69,7 +70,7 @@ const serviceBlocks = [
     ],
     cta: "Let's Simplify Your Workflow",
     reversed: false,
-    image: "/images/amara-camera.jpg",
+    imageFile: "amara-camera.jpg",
     imageAlt: "Amara shooting content",
   },
 ];
@@ -95,10 +96,11 @@ const personas = [
 // ── page ──────────────────────────────────────────────────────────────────────
 
 export default function ServicesPage() {
+  const images = useSiteImages();
   return (
     <>
       {/* ──────────────────── HERO ──────────────────── */}
-      <section className="py-20 md:py-36 px-4 bg-warm-cream text-center">
+      <section className="py-20 md:py-36 px-4 bg-cream text-center">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -107,19 +109,19 @@ export default function ServicesPage() {
         >
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-terracotta mb-6"
+            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-gold mb-6"
           >
             Services
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-charcoal leading-tight"
+            className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-dark-green leading-tight"
           >
             What We Bring to the Table
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-base md:text-lg text-warm-brown/75 mt-6 leading-relaxed max-w-2xl mx-auto"
+            className="font-dm-sans text-base md:text-lg text-forest-green/75 mt-6 leading-relaxed max-w-2xl mx-auto"
           >
             Preama Foods, visual storytelling, and creative support, all
             built on one principle: excellence through intention.
@@ -131,7 +133,7 @@ export default function ServicesPage() {
       {serviceBlocks.map((service, index) => (
         <section
           key={service.title}
-          className={`py-16 md:py-24 px-4 ${index % 2 === 0 ? "bg-warm-cream" : "bg-white"}`}
+          className={`py-16 md:py-24 px-4 ${index % 2 === 0 ? "bg-cream" : "bg-white"}`}
         >
           <div className="max-w-7xl mx-auto">
             <div
@@ -149,21 +151,21 @@ export default function ServicesPage() {
               >
                 <motion.div
                   variants={fadeUp}
-                  className="w-14 h-14 rounded-xl bg-warm-cream flex items-center justify-center text-warm-brown mb-6 border border-warm-brown/10"
+                  className="w-14 h-14 rounded-xl bg-cream flex items-center justify-center text-forest-green mb-6 border border-forest-green/10"
                 >
                   {service.icon}
                 </motion.div>
 
                 <motion.h2
                   variants={fadeUp}
-                  className="font-playfair text-3xl md:text-4xl font-bold text-charcoal mb-4 leading-snug"
+                  className="font-playfair text-3xl md:text-4xl font-bold text-dark-green mb-4 leading-snug"
                 >
                   {service.title}
                 </motion.h2>
 
                 <motion.p
                   variants={fadeUp}
-                  className="font-dm-sans text-base text-warm-brown/75 leading-relaxed mb-8"
+                  className="font-dm-sans text-base text-forest-green/75 leading-relaxed mb-8"
                 >
                   {service.description}
                 </motion.p>
@@ -175,7 +177,7 @@ export default function ServicesPage() {
                   {service.offerings.map((offering) => (
                     <span
                       key={offering}
-                      className="font-dm-sans text-xs font-medium px-4 py-2 rounded-full border border-warm-brown/20 text-warm-brown bg-warm-cream hover:border-soft-gold hover:text-soft-gold transition-colors duration-200 cursor-default"
+                      className="font-dm-sans text-xs font-medium px-4 py-2 rounded-full border border-forest-green/20 text-forest-green bg-cream hover:border-light-gold hover:text-light-gold transition-colors duration-200 cursor-default"
                     >
                       {offering}
                     </span>
@@ -187,7 +189,7 @@ export default function ServicesPage() {
                     href={siteConfig.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block bg-terracotta text-white font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-brown transition-colors duration-300"
+                    className="inline-block bg-gold text-dark-green font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-light-gold transition-colors duration-300"
                   >
                     {service.cta}
                   </a>
@@ -204,11 +206,12 @@ export default function ServicesPage() {
               >
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                   <Image
-                    src={service.image}
+                    src={img(images, service.imageFile)}
                     alt={service.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
+                    unoptimized
                   />
                 </div>
               </motion.div>
@@ -218,7 +221,7 @@ export default function ServicesPage() {
       ))}
 
       {/* ─────────────── WHO WE WORK WITH ───────────────── */}
-      <section className="py-16 md:py-24 px-4 bg-[#FFF3E8]">
+      <section className="py-16 md:py-24 px-4 bg-[#EDE7D6]">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -229,13 +232,13 @@ export default function ServicesPage() {
           >
             <motion.h2
               variants={fadeUp}
-              className="font-playfair text-3xl md:text-4xl text-charcoal mb-4"
+              className="font-playfair text-3xl md:text-4xl text-dark-green mb-4"
             >
               Who We Work With
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
+              className="font-dm-sans text-forest-green/65 text-sm md:text-base"
             >
               If any of these sound like you, we should talk.
             </motion.p>
@@ -253,12 +256,12 @@ export default function ServicesPage() {
                 <motion.div
                   whileHover={{ y: -8 }}
                   transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                  className="h-full p-8 rounded-2xl border border-warm-brown/15 bg-white hover:border-soft-gold hover:shadow-2xl hover:shadow-warm-brown/10 transition-colors duration-300 group"
+                  className="h-full p-8 rounded-2xl border border-forest-green/15 bg-white hover:border-light-gold hover:shadow-2xl hover:shadow-forest-green/10 transition-colors duration-300 group"
                 >
-                  <h3 className="font-playfair text-xl text-charcoal mb-3 group-hover:text-warm-brown transition-colors duration-300">
+                  <h3 className="font-playfair text-xl text-dark-green mb-3 group-hover:text-forest-green transition-colors duration-300">
                     {persona.title}
                   </h3>
-                  <p className="font-dm-sans text-sm text-warm-brown/65 leading-relaxed">
+                  <p className="font-dm-sans text-sm text-forest-green/65 leading-relaxed">
                     {persona.description}
                   </p>
                 </motion.div>
@@ -269,7 +272,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ─────────────────── CTA BANNER ─────────────────── */}
-      <section className="bg-terracotta py-16 md:py-24 px-4 text-center text-white">
+      <section className="bg-forest-green py-16 md:py-24 px-4 text-center text-cream">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -285,7 +288,7 @@ export default function ServicesPage() {
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-white/80 mt-4 text-base md:text-lg"
+            className="font-dm-sans text-cream/80 mt-4 text-base md:text-lg"
           >
             Every great project starts with a conversation.
           </motion.p>
@@ -297,13 +300,13 @@ export default function ServicesPage() {
               href={siteConfig.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-terracotta font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-cream transition-colors duration-300 w-full sm:w-auto"
+              className="bg-gold text-dark-green font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-light-gold transition-colors duration-300 w-full sm:w-auto"
             >
               Chat on WhatsApp
             </a>
             <a
               href={`tel:${siteConfig.phone}`}
-              className="border-2 border-white text-white font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-terracotta transition-colors duration-300 w-full sm:w-auto"
+              className="border-2 border-cream text-cream font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-cream hover:text-forest-green transition-colors duration-300 w-full sm:w-auto"
             >
               Call Now
             </a>

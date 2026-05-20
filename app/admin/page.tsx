@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import Image from "next/image";
+import { useState, useEffect, useRef } from "react";
+import { IMAGE_SLOTS, DEFAULT_IMAGES, type ImageMap } from "@/data/siteImages";
 
 interface MenuItem {
   name: string;
@@ -14,22 +14,8 @@ interface MenuCategory {
   items: MenuItem[];
 }
 
-interface SiteImage {
-  filename: string;
-  label: string;
-}
-
-const IMAGE_LABELS: Record<string, string> = {
-  "amara-portrait.jpg": "About Page / Services - Portrait",
-  "amara-editing.jpg": "About Page - Editing",
-  "amara-camera.jpg": "About / Services - Camera",
-  "preama-box.jpg": "Home / Preama Bites - Meal Box",
-  "preama-menu.jpg": "Legacy - Menu Image",
-  "preama-pricelist.jpg": "Legacy - Price List",
-  "preama-logo.png": "Navbar - Logo",
-};
-
 const AUTH_KEY = "preama-admin-auth";
+const ADMIN_PW = "preama2026";
 
 export default function AdminPage() {
   const [authed, setAuthed] = useState(false);
@@ -42,7 +28,7 @@ export default function AdminPage() {
   }, []);
 
   const handleLogin = () => {
-    if (password === "preama2026") {
+    if (password === ADMIN_PW) {
       sessionStorage.setItem(AUTH_KEY, "true");
       setAuthed(true);
       setLoginError("");
@@ -157,20 +143,31 @@ function MenuManager() {
   const save = async () => {
     setSaving(true);
     setStatus("");
-    const res = await fetch("/api/menu", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-password": "preama2026",
-      },
-      body: JSON.stringify(menu),
-    });
-    setSaving(false);
-    if (res.ok) {
-      setStatus("Saved successfully!");
-      setTimeout(() => setStatus(""), 3000);
-    } else {
-      setStatus("Save failed. Try again.");
+    try {
+      const res = await fetch("/api/menu", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": ADMIN_PW,
+        },
+        body: JSON.stringify(menu),
+      });
+      if (res.ok) {
+        const freshRes = await fetch("/api/menu");
+        if (freshRes.ok) {
+          const freshData = await freshRes.json();
+          setMenu(freshData);
+        }
+        setStatus("Saved!");
+        setTimeout(() => setStatus(""), 3000);
+      } else {
+        const body = await res.json().catch(() => null);
+        setStatus(`Save failed: ${body?.error || res.statusText}`);
+      }
+    } catch (err) {
+      setStatus(`Save failed: ${err instanceof Error ? err.message : "Network error"}`);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -231,20 +228,9 @@ function MenuManager() {
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={save}
-            disabled={saving}
-            className="bg-blue-600 text-white text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
-          >
-            {saving ? "Saving..." : "Save Changes"}
-          </button>
-          {status && (
-            <span className={`text-sm ${status.includes("success") ? "text-green-600" : "text-red-600"}`}>
-              {status}
-            </span>
-          )}
-        </div>
+        <p className="text-sm text-gray-500">
+          Edit items inline. Click <strong>Save Changes</strong> when done.
+        </p>
         <button
           onClick={() => setShowNewCat(!showNewCat)}
           className="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors"
@@ -342,6 +328,22 @@ function MenuManager() {
           </div>
         ))}
       </div>
+
+      {/* Save bar */}
+      <div className="mt-8 mb-4 bg-white border border-gray-200 rounded-lg px-4 py-4">
+        <div className="flex items-center justify-between">
+          <span className={`text-sm ${status.includes("Saved") ? "text-green-600" : status ? "text-red-600" : "text-gray-400"}`}>
+            {status || "Unsaved changes"}
+          </span>
+          <button
+            onClick={save}
+            disabled={saving}
+            className="bg-blue-600 text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          >
+            {saving ? "Saving..." : "Save Changes"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -349,7 +351,7 @@ function MenuManager() {
 // ── Image Manager ────────────────────────────────────────────────────────────
 
 function ImageManager() {
-  const [images, setImages] = useState<SiteImage[]>([]);
+  const [imageMap, setImageMap] = useState<ImageMap>(DEFAULT_IMAGES);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ filename: string; url: string } | null>(null);
@@ -358,18 +360,11 @@ function ImageManager() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const replaceTarget = useRef<string>("");
 
-  const bustCache = useCallback(() => Date.now(), []);
-
   useEffect(() => {
-    fetch("/api/images")
+    fetch("/api/site-images")
       .then((r) => r.json())
-      .then((files: string[]) => {
-        setImages(
-          files.map((f) => ({
-            filename: f,
-            label: IMAGE_LABELS[f] || f,
-          }))
-        );
+      .then((data: ImageMap) => {
+        setImageMap(data);
         setLoading(false);
       });
   }, []);
@@ -399,22 +394,34 @@ function ImageManager() {
 
     const res = await fetch("/api/images", {
       method: "POST",
-      headers: { "x-admin-password": "preama2026" },
+      headers: { "x-admin-password": ADMIN_PW },
       body: formData,
     });
+
+    if (res.ok) {
+      const { url: blobUrl } = await res.json();
+      const updatedMap = { ...imageMap, [preview.filename]: blobUrl };
+      setImageMap(updatedMap);
+
+      await fetch("/api/site-images", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": ADMIN_PW,
+        },
+        body: JSON.stringify(updatedMap),
+      });
+
+      setStatus(`Replaced ${preview.filename}!`);
+      setTimeout(() => setStatus(""), 3000);
+    } else {
+      setStatus("Upload failed. Try again.");
+    }
 
     setUploading(null);
     URL.revokeObjectURL(preview.url);
     setPreview(null);
     setPendingFile(null);
-
-    if (res.ok) {
-      setImages((prev) => [...prev]);
-      setStatus(`Replaced ${preview.filename} successfully!`);
-      setTimeout(() => setStatus(""), 3000);
-    } else {
-      setStatus("Upload failed. Try again.");
-    }
   };
 
   const cancelPreview = () => {
@@ -430,7 +437,7 @@ function ImageManager() {
   return (
     <div>
       {status && (
-        <div className={`mb-4 px-4 py-2.5 rounded-lg text-sm ${status.includes("success") ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>
+        <div className={`mb-4 px-4 py-2.5 rounded-lg text-sm ${status.includes("Replaced") ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>
           {status}
         </div>
       )}
@@ -476,34 +483,40 @@ function ImageManager() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {images.map((img) => (
-          <div
-            key={img.filename}
-            className="bg-white border border-gray-200 rounded-lg overflow-hidden"
-          >
-            <div className="relative aspect-[4/3] bg-gray-100">
-              <Image
-                src={`/images/${img.filename}?v=${bustCache()}`}
-                alt={img.label}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover"
-                unoptimized
-              />
+        {IMAGE_SLOTS.map((slot) => {
+          const url = imageMap[slot.filename] ?? `/images/${slot.filename}`;
+          const isBlob = url.startsWith("https://");
+          return (
+            <div
+              key={slot.filename}
+              className="bg-white border border-gray-200 rounded-lg overflow-hidden"
+            >
+              <div className="relative aspect-[4/3] bg-gray-100">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={url}
+                  alt={slot.label}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-3">
+                <p className="text-sm font-semibold text-gray-900">{slot.label}</p>
+                <p className="text-xs text-gray-500 mb-1">{slot.filename}</p>
+                <p className="text-xs text-gray-400 mb-3">Used on: {slot.usedOn}</p>
+                {isBlob && (
+                  <p className="text-xs text-green-600 mb-2">Using uploaded version</p>
+                )}
+                <button
+                  onClick={() => openFilePicker(slot.filename)}
+                  disabled={uploading !== null}
+                  className="w-full text-sm font-medium text-blue-600 border border-blue-200 rounded-lg py-2 hover:bg-blue-50 disabled:opacity-50 transition-colors"
+                >
+                  Replace Image
+                </button>
+              </div>
             </div>
-            <div className="p-3">
-              <p className="text-xs font-medium text-gray-500 mb-0.5">{img.filename}</p>
-              <p className="text-sm font-semibold text-gray-900 mb-3">{img.label}</p>
-              <button
-                onClick={() => openFilePicker(img.filename)}
-                disabled={uploading !== null}
-                className="w-full text-sm font-medium text-blue-600 border border-blue-200 rounded-lg py-2 hover:bg-blue-50 disabled:opacity-50 transition-colors"
-              >
-                Replace Image
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

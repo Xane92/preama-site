@@ -12,7 +12,8 @@
       "Bash(npm run *)",
       "Bash(curl -s http://localhost:3001/api/menu)",
       "Bash(curl *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(npm install *)"
     ]
   }
 }

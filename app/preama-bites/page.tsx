@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import siteConfig from "@/data/siteConfig";
+import { useSiteImages, img } from "@/hooks/useSiteImages";
 
 interface MenuItem {
   name: string;
@@ -60,6 +61,7 @@ const offerings = [
 // ── page ──────────────────────────────────────────────────────────────────────
 
 export default function PreAmaBitesPage() {
+  const images = useSiteImages();
   const [menu, setMenu] = useState<MenuCategory[]>([]);
   const [activeTab, setActiveTab] = useState("");
   const [menuLoading, setMenuLoading] = useState(true);
@@ -79,21 +81,21 @@ export default function PreAmaBitesPage() {
   return (
     <>
       {/* ──────────────────── HERO ──────────────────── */}
-      <section className="relative min-h-[80vh] flex flex-col items-center justify-center text-center px-4 bg-charcoal overflow-hidden">
+      <section className="relative min-h-[80vh] flex flex-col items-center justify-center text-center px-4 bg-dark-green overflow-hidden">
         {/* Warm glow, radial blob centered behind headline */}
         <div
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full blur-3xl opacity-25"
           style={{
             background:
-              "radial-gradient(ellipse at center, #C96B4F 0%, #5C3D2E 50%, transparent 80%)",
+              "radial-gradient(ellipse at center, #C9A84C 0%, #1B3A1E 50%, transparent 80%)",
           }}
         />
 
         {/* Decorative rings */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="w-[380px] h-[380px] rounded-full border border-warm-cream/[0.06]" />
-          <div className="absolute w-[620px] h-[620px] rounded-full border border-warm-cream/[0.03]" />
-          <div className="absolute w-[860px] h-[860px] rounded-full border border-warm-cream/[0.02]" />
+          <div className="w-[380px] h-[380px] rounded-full border border-cream/[0.06]" />
+          <div className="absolute w-[620px] h-[620px] rounded-full border border-cream/[0.03]" />
+          <div className="absolute w-[860px] h-[860px] rounded-full border border-cream/[0.02]" />
         </div>
 
         <motion.div
@@ -105,7 +107,7 @@ export default function PreAmaBitesPage() {
           {/* Sub-brand eyebrow */}
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-xs font-semibold tracking-[0.3em] uppercase text-terracotta mb-8"
+            className="font-dm-sans text-xs font-semibold tracking-[0.3em] uppercase text-gold mb-8"
           >
             A Food Bistro Brand by {siteConfig.siteName}
           </motion.p>
@@ -113,7 +115,7 @@ export default function PreAmaBitesPage() {
           {/* Main headline */}
           <motion.h1
             variants={fadeUp}
-            className="font-playfair text-5xl sm:text-7xl md:text-8xl font-bold text-warm-cream leading-none tracking-tight"
+            className="font-playfair text-5xl sm:text-7xl md:text-8xl font-bold text-cream leading-none tracking-tight"
           >
             Preama Bites
           </motion.h1>
@@ -123,15 +125,15 @@ export default function PreAmaBitesPage() {
             variants={fadeUp}
             className="flex items-center gap-3 justify-center my-8"
           >
-            <div className="w-14 h-px bg-soft-gold/40" />
-            <div className="w-1.5 h-1.5 rounded-full bg-soft-gold/60" />
-            <div className="w-14 h-px bg-soft-gold/40" />
+            <div className="w-14 h-px bg-light-gold/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-light-gold/60" />
+            <div className="w-14 h-px bg-light-gold/40" />
           </motion.div>
 
           {/* Tagline */}
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-lg md:text-xl text-warm-cream/70 italic tracking-wide"
+            className="font-dm-sans text-lg md:text-xl text-cream/70 italic tracking-wide"
           >
             Where comfort meets craft.
           </motion.p>
@@ -139,7 +141,7 @@ export default function PreAmaBitesPage() {
       </section>
 
       {/* ────────────────── THE STORY ───────────────────── */}
-      <section className="py-16 md:py-24 px-4 bg-warm-cream">
+      <section className="py-16 md:py-24 px-4 bg-cream">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row gap-12 md:gap-20 items-center">
             {/* Text */}
@@ -152,13 +154,13 @@ export default function PreAmaBitesPage() {
             >
               <motion.h2
                 variants={fadeUp}
-                className="font-playfair text-3xl md:text-4xl font-bold text-charcoal mb-6 leading-snug"
+                className="font-playfair text-3xl md:text-4xl font-bold text-dark-green mb-6 leading-snug"
               >
                 More Than a Meal
               </motion.h2>
               <motion.p
                 variants={fadeUp}
-                className="font-dm-sans text-base text-warm-brown/75 leading-relaxed mb-6"
+                className="font-dm-sans text-base text-forest-green/75 leading-relaxed mb-6"
               >
                 Preama Bites is a food bistro brand built on one belief: that
                 every plate tells a story. We blend comfort food with creative
@@ -168,7 +170,7 @@ export default function PreAmaBitesPage() {
               </motion.p>
               <motion.p
                 variants={fadeUp}
-                className="font-dm-sans text-base text-warm-brown/75 leading-relaxed"
+                className="font-dm-sans text-base text-forest-green/75 leading-relaxed"
               >
                 Preama Bites is growing into a recognizable food lifestyle
                 experience, one plate at a time.
@@ -185,11 +187,12 @@ export default function PreAmaBitesPage() {
             >
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/preama-box.jpg"
+                  src={img(images, "preama-box.jpg")}
                   alt="Preama Bites meal box"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
+                  unoptimized
                 />
               </div>
             </motion.div>
@@ -209,13 +212,13 @@ export default function PreAmaBitesPage() {
           >
             <motion.h2
               variants={fadeUp}
-              className="font-playfair text-3xl md:text-4xl text-charcoal mb-4"
+              className="font-playfair text-3xl md:text-4xl text-dark-green mb-4"
             >
               What We Bring to Your Table
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
+              className="font-dm-sans text-forest-green/65 text-sm md:text-base"
             >
               Every element considered. Every detail deliberate.
             </motion.p>
@@ -233,14 +236,13 @@ export default function PreAmaBitesPage() {
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                  className="h-full p-8 rounded-2xl border border-warm-brown/15 bg-warm-cream hover:border-terracotta hover:shadow-xl hover:shadow-terracotta/10 transition-colors duration-300 group"
+                  className="h-full p-8 rounded-2xl border border-forest-green/15 bg-cream hover:border-gold hover:shadow-xl hover:shadow-gold/10 transition-colors duration-300 group"
                 >
-                  {/* Terracotta accent bar */}
-                  <div className="w-8 h-0.5 bg-terracotta/30 group-hover:bg-terracotta group-hover:w-12 transition-all duration-300 mb-5 rounded-full" />
-                  <h3 className="font-playfair text-xl text-charcoal mb-3 group-hover:text-terracotta transition-colors duration-300">
+                  <div className="w-8 h-0.5 bg-gold/30 group-hover:bg-gold group-hover:w-12 transition-all duration-300 mb-5 rounded-full" />
+                  <h3 className="font-playfair text-xl text-dark-green mb-3 group-hover:text-gold transition-colors duration-300">
                     {item.title}
                   </h3>
-                  <p className="font-dm-sans text-sm text-warm-brown/65 leading-relaxed">
+                  <p className="font-dm-sans text-sm text-forest-green/65 leading-relaxed">
                     {item.description}
                   </p>
                 </motion.div>
@@ -251,7 +253,7 @@ export default function PreAmaBitesPage() {
       </section>
 
       {/* ────────────── MENU & PRICING ──────────────── */}
-      <section className="py-16 md:py-24 px-4 bg-warm-cream">
+      <section className="py-16 md:py-24 px-4 bg-cream">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial="hidden"
@@ -262,13 +264,13 @@ export default function PreAmaBitesPage() {
           >
             <motion.h2
               variants={fadeUp}
-              className="font-playfair text-3xl md:text-4xl text-charcoal mb-3"
+              className="font-playfair text-3xl md:text-4xl text-dark-green mb-3"
             >
               Our Menu &amp; Pricing
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
+              className="font-dm-sans text-forest-green/65 text-sm md:text-base"
             >
               Take a look at what we have on offer.
             </motion.p>
@@ -281,9 +283,9 @@ export default function PreAmaBitesPage() {
             variants={fadeUp}
           >
             {menuLoading ? (
-              <p className="text-center text-warm-brown/50 text-sm py-8">Loading menu...</p>
+              <p className="text-center text-forest-green/50 text-sm py-8">Loading menu...</p>
             ) : menu.length === 0 ? (
-              <p className="text-center text-warm-brown/50 text-sm py-8">Menu coming soon.</p>
+              <p className="text-center text-forest-green/50 text-sm py-8">Menu coming soon.</p>
             ) : (
               <>
                 {/* Tab bar */}
@@ -294,8 +296,8 @@ export default function PreAmaBitesPage() {
                       onClick={() => setActiveTab(category.id)}
                       className={`font-dm-sans text-xs sm:text-sm font-medium px-4 py-2 rounded-full border transition-all duration-200 ${
                         activeTab === category.id
-                          ? "bg-terracotta text-white border-terracotta"
-                          : "bg-white text-warm-brown border-warm-brown/20 hover:border-terracotta hover:text-terracotta"
+                          ? "bg-gold text-dark-green border-gold"
+                          : "bg-white text-forest-green border-forest-green/20 hover:border-gold hover:text-gold"
                       }`}
                     >
                       {category.label}
@@ -305,23 +307,23 @@ export default function PreAmaBitesPage() {
 
                 {/* Menu items */}
                 {activeCategory && (
-                  <div className="bg-white rounded-2xl border border-warm-brown/10 overflow-hidden shadow-sm">
-                    <div className="px-6 py-4 border-b border-warm-brown/10 bg-charcoal">
-                      <h3 className="font-playfair text-lg md:text-xl text-warm-cream font-bold">
+                  <div className="bg-white rounded-2xl border border-forest-green/10 overflow-hidden shadow-sm">
+                    <div className="px-6 py-4 border-b border-forest-green/10 bg-dark-green">
+                      <h3 className="font-playfair text-lg md:text-xl text-cream font-bold">
                         {activeCategory.label}
                       </h3>
                     </div>
 
-                    <div className="divide-y divide-warm-brown/10">
+                    <div className="divide-y divide-forest-green/10">
                       {activeCategory.items.map((item, idx) => (
                         <div
                           key={`${activeCategory.id}-${idx}`}
-                          className="flex items-center justify-between px-6 py-4 hover:bg-warm-cream/50 transition-colors duration-150"
+                          className="flex items-center justify-between px-6 py-4 hover:bg-cream/50 transition-colors duration-150"
                         >
-                          <span className="font-dm-sans text-sm md:text-base text-charcoal">
+                          <span className="font-dm-sans text-sm md:text-base text-dark-green">
                             {item.name}
                           </span>
-                          <span className="font-dm-sans text-sm md:text-base font-semibold text-terracotta whitespace-nowrap ml-4">
+                          <span className="font-dm-sans text-sm md:text-base font-semibold text-gold whitespace-nowrap ml-4">
                             {item.price}
                           </span>
                         </div>
@@ -329,7 +331,7 @@ export default function PreAmaBitesPage() {
                     </div>
 
                     {/* Order CTA */}
-                    <div className="px-6 py-5 border-t border-warm-brown/10 bg-warm-cream/30">
+                    <div className="px-6 py-5 border-t border-forest-green/10 bg-cream/30">
                       <a
                         href={siteConfig.whatsappLink}
                         target="_blank"
@@ -351,7 +353,7 @@ export default function PreAmaBitesPage() {
       </section>
 
       {/* ─────────────────── CTA BANNER ─────────────────── */}
-      <section className="bg-terracotta py-16 md:py-24 px-4 text-center text-white">
+      <section className="bg-forest-green py-16 md:py-24 px-4 text-center text-cream">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -367,7 +369,7 @@ export default function PreAmaBitesPage() {
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-white/80 mt-4 text-base md:text-lg"
+            className="font-dm-sans text-cream/80 mt-4 text-base md:text-lg"
           >
             Let&apos;s create a food experience you won&apos;t forget.
           </motion.p>
@@ -379,13 +381,13 @@ export default function PreAmaBitesPage() {
               href={siteConfig.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-terracotta font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-cream transition-colors duration-300 w-full sm:w-auto"
+              className="bg-gold text-dark-green font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-light-gold transition-colors duration-300 w-full sm:w-auto"
             >
               Order via WhatsApp
             </a>
             <a
               href={`tel:${siteConfig.phone}`}
-              className="border-2 border-white text-white font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-terracotta transition-colors duration-300 w-full sm:w-auto"
+              className="border-2 border-cream text-cream font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-cream hover:text-forest-green transition-colors duration-300 w-full sm:w-auto"
             >
               Call to Order
             </a>

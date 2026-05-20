@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-
-const IMAGES_DIR = path.join(process.cwd(), "public", "images");
+import { put, list } from "@vercel/blob";
 
 export async function GET() {
-  const files = fs.readdirSync(IMAGES_DIR).filter((f) => {
-    const ext = path.extname(f).toLowerCase();
-    return [".jpg", ".jpeg", ".png", ".webp", ".gif"].includes(ext);
-  });
-  return NextResponse.json(files);
+  try {
+    const { blobs } = await list({ prefix: "images/" });
+    const files = blobs.map((b) => ({
+      pathname: b.pathname,
+      url: b.url,
+      uploadedAt: b.uploadedAt,
+    }));
+    return NextResponse.json(files);
+  } catch {
+    return NextResponse.json([]);
+  }
 }
 
 export async function POST(req: Request) {
@@ -27,9 +30,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Missing file or filename" }, { status: 400 });
   }
 
-  const safeName = path.basename(filename);
-  const buffer = Buffer.from(await file.arrayBuffer());
-  fs.writeFileSync(path.join(IMAGES_DIR, safeName), buffer);
+  const blob = await put(`images/${filename}`, file, {
+    access: "public",
+    addRandomSuffix: false,
+  });
 
-  return NextResponse.json({ ok: true, filename: safeName });
+  return NextResponse.json({ ok: true, url: blob.url, filename });
 }

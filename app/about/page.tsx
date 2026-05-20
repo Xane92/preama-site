@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import siteConfig from "@/data/siteConfig";
+import { useSiteImages, img } from "@/hooks/useSiteImages";
 
 // ── animation primitives ─────────────────────────────────────────────────────
 
@@ -26,10 +27,11 @@ const vp = { once: true, amount: 0.2 };
 // ── page ──────────────────────────────────────────────────────────────────────
 
 export default function AboutPage() {
+  const images = useSiteImages();
   return (
     <>
       {/* ──────────────────── HERO ──────────────────── */}
-      <section className="py-20 md:py-36 px-4 bg-warm-cream text-center">
+      <section className="py-20 md:py-36 px-4 bg-cream text-center">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -38,23 +40,24 @@ export default function AboutPage() {
         >
           {/* Portrait image */}
           <motion.div variants={fadeUp} className="mb-10 relative">
-            <div className="w-44 h-44 md:w-56 md:h-56 rounded-full relative overflow-hidden shadow-xl shadow-warm-brown/20">
+            <div className="w-44 h-44 md:w-56 md:h-56 rounded-full relative overflow-hidden shadow-xl shadow-forest-green/20">
               <Image
-                src="/images/amara-portrait.jpg"
+                src={img(images, "amara-portrait.jpg")}
                 alt="Amara, founder of Preama"
                 fill
                 sizes="(max-width: 768px) 176px, 224px"
                 className="object-cover"
                 priority
+                unoptimized
               />
             </div>
-            <div className="absolute -inset-2 rounded-full border border-warm-brown/15 pointer-events-none" />
+            <div className="absolute -inset-2 rounded-full border border-forest-green/15 pointer-events-none" />
           </motion.div>
 
           {/* Eyebrow */}
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-terracotta mb-4"
+            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-gold mb-4"
           >
             About
           </motion.p>
@@ -62,7 +65,7 @@ export default function AboutPage() {
           {/* Headline */}
           <motion.h1
             variants={fadeUp}
-            className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-charcoal leading-tight"
+            className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold text-dark-green leading-tight"
           >
             Meet Amara,{" "}
             <span className="whitespace-nowrap">founder of Preama</span>
@@ -71,7 +74,7 @@ export default function AboutPage() {
           {/* Subtext */}
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-base md:text-lg text-warm-brown/70 mt-4 tracking-wide"
+            className="font-dm-sans text-base md:text-lg text-forest-green/70 mt-4 tracking-wide"
           >
             Chef.&nbsp; Editor.&nbsp; Creator.&nbsp; Builder.
           </motion.p>
@@ -93,14 +96,14 @@ export default function AboutPage() {
             >
               <motion.h2
                 variants={fadeUp}
-                className="font-playfair text-3xl md:text-4xl font-bold text-charcoal mb-8 leading-snug"
+                className="font-playfair text-3xl md:text-4xl font-bold text-dark-green mb-8 leading-snug"
               >
                 The Story Behind the Craft
               </motion.h2>
 
               <motion.p
                 variants={fadeUp}
-                className="font-dm-sans text-base text-warm-brown/75 leading-relaxed mb-6"
+                className="font-dm-sans text-base text-forest-green/75 leading-relaxed mb-6"
               >
                 We&apos;re a multi-disciplinary creative team working across
                 Preama Foods, video editing, and mobile content creation.
@@ -111,7 +114,7 @@ export default function AboutPage() {
 
               <motion.p
                 variants={fadeUp}
-                className="font-dm-sans text-base text-warm-brown/75 leading-relaxed mb-6"
+                className="font-dm-sans text-base text-forest-green/75 leading-relaxed mb-6"
               >
                 For us, cooking is not just a skill. It is a language of
                 expression and experience. And video is not just editing. It is
@@ -120,7 +123,7 @@ export default function AboutPage() {
 
               <motion.p
                 variants={fadeUp}
-                className="font-dm-sans text-base text-warm-brown/75 leading-relaxed"
+                className="font-dm-sans text-base text-forest-green/75 leading-relaxed"
               >
                 Everything we do is rooted in one belief: creativity must be
                 structured to be sustainable. Whether through a plated dish or a
@@ -142,11 +145,12 @@ export default function AboutPage() {
                 className="relative aspect-video rounded-2xl overflow-hidden"
               >
                 <Image
-                  src="/images/amara-editing.jpg"
+                  src={img(images, "amara-editing.jpg")}
                   alt="Amara editing video"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
+                  unoptimized
                 />
               </motion.div>
 
@@ -155,11 +159,12 @@ export default function AboutPage() {
                 className="relative aspect-video rounded-2xl overflow-hidden"
               >
                 <Image
-                  src="/images/amara-camera.jpg"
+                  src={img(images, "amara-camera.jpg")}
                   alt="Amara shooting with camera"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
+                  unoptimized
                 />
               </motion.div>
             </motion.div>
@@ -169,7 +174,7 @@ export default function AboutPage() {
       </section>
 
       {/* ──────────────── MISSION & VISION ──────────────── */}
-      <section className="py-16 md:py-24 px-4 bg-warm-cream">
+      <section className="py-16 md:py-24 px-4 bg-cream">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial="hidden"
@@ -180,13 +185,13 @@ export default function AboutPage() {
           >
             <motion.h2
               variants={fadeUp}
-              className="font-playfair text-3xl md:text-4xl text-charcoal mb-4"
+              className="font-playfair text-3xl md:text-4xl text-dark-green mb-4"
             >
               What Drives the Work
             </motion.h2>
             <motion.p
               variants={fadeUp}
-              className="font-dm-sans text-warm-brown/65 text-sm md:text-base"
+              className="font-dm-sans text-forest-green/65 text-sm md:text-base"
             >
               Purpose before process. Intention before output.
             </motion.p>
@@ -204,15 +209,15 @@ export default function AboutPage() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                className="h-full p-8 md:p-10 rounded-2xl bg-white border border-warm-brown/10 border-l-4 border-l-terracotta shadow-sm hover:shadow-lg hover:shadow-terracotta/10 transition-shadow duration-300"
+                className="h-full p-8 md:p-10 rounded-2xl bg-white border border-forest-green/10 border-l-4 border-l-gold shadow-sm hover:shadow-lg hover:shadow-gold/10 transition-shadow duration-300"
               >
-                <p className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-terracotta mb-4">
+                <p className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-gold mb-4">
                   Mission
                 </p>
-                <h3 className="font-playfair text-2xl font-bold text-charcoal mb-4 leading-snug">
+                <h3 className="font-playfair text-2xl font-bold text-dark-green mb-4 leading-snug">
                   Building meaningful experiences.
                 </h3>
-                <p className="font-dm-sans text-base text-warm-brown/75 leading-relaxed">
+                <p className="font-dm-sans text-base text-forest-green/75 leading-relaxed">
                   To build meaningful experiences through food and visual
                   storytelling, while helping others simplify and elevate their
                   creative process.
@@ -225,15 +230,15 @@ export default function AboutPage() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                className="h-full p-8 md:p-10 rounded-2xl bg-white border border-warm-brown/10 border-l-4 border-l-soft-gold shadow-sm hover:shadow-lg hover:shadow-soft-gold/10 transition-shadow duration-300"
+                className="h-full p-8 md:p-10 rounded-2xl bg-white border border-forest-green/10 border-l-4 border-l-light-gold shadow-sm hover:shadow-lg hover:shadow-light-gold/10 transition-shadow duration-300"
               >
-                <p className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-soft-gold mb-4">
+                <p className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-light-gold mb-4">
                   Vision
                 </p>
-                <h3 className="font-playfair text-2xl font-bold text-charcoal mb-4 leading-snug">
+                <h3 className="font-playfair text-2xl font-bold text-dark-green mb-4 leading-snug">
                   A multi-branch creative brand.
                 </h3>
-                <p className="font-dm-sans text-base text-warm-brown/75 leading-relaxed">
+                <p className="font-dm-sans text-base text-forest-green/75 leading-relaxed">
                   To grow a multi-branch creative brand that integrates culinary
                   artistry, food business, and digital storytelling.
                 </p>
@@ -244,7 +249,7 @@ export default function AboutPage() {
       </section>
 
       {/* ─────────────────── CTA BANNER ─────────────────── */}
-      <section className="bg-charcoal py-16 md:py-24 px-4 text-center text-warm-cream">
+      <section className="bg-dark-green py-16 md:py-24 px-4 text-center text-cream">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -260,7 +265,7 @@ export default function AboutPage() {
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-warm-cream/65 mt-4 text-base md:text-lg"
+            className="font-dm-sans text-cream/65 mt-4 text-base md:text-lg"
           >
             The best work starts with an honest conversation.
           </motion.p>
@@ -272,13 +277,13 @@ export default function AboutPage() {
               href={siteConfig.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-terracotta text-white font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-brown transition-colors duration-300 w-full sm:w-auto"
+              className="bg-gold text-dark-green font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-light-gold transition-colors duration-300 w-full sm:w-auto"
             >
               Chat on WhatsApp
             </a>
             <Link
               href="/contact"
-              className="border-2 border-warm-cream/40 text-warm-cream font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-warm-cream hover:text-charcoal transition-colors duration-300 w-full sm:w-auto"
+              className="border-2 border-cream/40 text-cream font-dm-sans font-semibold px-8 py-4 rounded-full hover:bg-cream hover:text-dark-green transition-colors duration-300 w-full sm:w-auto"
             >
               Get in Touch
             </Link>

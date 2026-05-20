@@ -25,7 +25,7 @@ const vp = { once: true, amount: 0.15 };
 // ── shared input class ────────────────────────────────────────────────────────
 
 const inputCls =
-  "w-full border border-warm-brown/25 rounded-xl px-4 py-3 bg-white font-dm-sans text-sm text-charcoal placeholder:text-warm-brown/35 focus:outline-none focus:ring-2 focus:ring-soft-gold/40 focus:border-soft-gold transition-colors duration-200";
+  "w-full border border-forest-green/25 rounded-xl px-4 py-3 bg-white font-dm-sans text-sm text-dark-green placeholder:text-forest-green/35 focus:outline-none focus:ring-2 focus:ring-light-gold/40 focus:border-light-gold transition-colors duration-200";
 
 // ── page ──────────────────────────────────────────────────────────────────────
 
@@ -52,7 +52,7 @@ export default function ContactPage() {
   return (
     <>
       {/* ──────────────────── HERO ──────────────────── */}
-      <section className="py-20 md:py-36 px-4 bg-warm-cream text-center">
+      <section className="py-20 md:py-36 px-4 bg-cream text-center">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -61,19 +61,19 @@ export default function ContactPage() {
         >
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-terracotta mb-6"
+            className="font-dm-sans text-xs font-semibold tracking-[0.25em] uppercase text-gold mb-6"
           >
             Contact
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="font-playfair text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-charcoal leading-tight"
+            className="font-playfair text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-dark-green leading-tight"
           >
             Let&apos;s Create Together
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="font-dm-sans text-base md:text-lg text-warm-brown/75 mt-6 leading-relaxed"
+            className="font-dm-sans text-base md:text-lg text-forest-green/75 mt-6 leading-relaxed"
           >
             Whether it&apos;s a meal, a video, or a vision, we&apos;d love to
             hear from you.
@@ -95,7 +95,7 @@ export default function ContactPage() {
               className="order-1 lg:order-2 flex flex-col gap-10"
             >
               <motion.div variants={fadeUp}>
-                <h2 className="font-playfair text-2xl md:text-3xl font-bold text-charcoal mb-8">
+                <h2 className="font-playfair text-2xl md:text-3xl font-bold text-dark-green mb-8">
                   Or Reach Out Directly
                 </h2>
 
@@ -129,7 +129,7 @@ export default function ContactPage() {
 
               {/* Social */}
               <motion.div variants={fadeUp}>
-                <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.2em] text-warm-brown/50 mb-5">
+                <p className="font-dm-sans text-xs font-semibold uppercase tracking-[0.2em] text-forest-green/50 mb-5">
                   Follow Along
                 </p>
                 <div className="flex gap-3">
@@ -153,7 +153,7 @@ export default function ContactPage() {
             >
               <motion.h2
                 variants={fadeUp}
-                className="font-playfair text-2xl md:text-3xl font-bold text-charcoal mb-8"
+                className="font-playfair text-2xl md:text-3xl font-bold text-dark-green mb-8"
               >
                 Send a Message
               </motion.h2>
@@ -165,7 +165,7 @@ export default function ContactPage() {
               >
                 {/* Name */}
                 <motion.div variants={fadeUp} className="flex flex-col gap-1.5">
-                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-warm-brown/60">
+                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-forest-green/60">
                     Name
                   </label>
                   <input
@@ -181,7 +181,7 @@ export default function ContactPage() {
 
                 {/* Email */}
                 <motion.div variants={fadeUp} className="flex flex-col gap-1.5">
-                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-warm-brown/60">
+                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-forest-green/60">
                     Email
                   </label>
                   <input
@@ -197,7 +197,7 @@ export default function ContactPage() {
 
                 {/* Service Interest */}
                 <motion.div variants={fadeUp} className="flex flex-col gap-1.5">
-                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-warm-brown/60">
+                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-forest-green/60">
                     Service Interest
                   </label>
                   <div className="relative">
@@ -217,7 +217,7 @@ export default function ContactPage() {
                       <option value="other">Other</option>
                     </select>
                     {/* Custom chevron */}
-                    <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-warm-brown/40">
+                    <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-forest-green/40">
                       <svg
                         viewBox="0 0 24 24"
                         fill="none"
@@ -235,7 +235,7 @@ export default function ContactPage() {
 
                 {/* Message */}
                 <motion.div variants={fadeUp} className="flex flex-col gap-1.5">
-                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-warm-brown/60">
+                  <label className="font-dm-sans text-xs font-semibold uppercase tracking-widest text-forest-green/60">
                     Message
                   </label>
                   <textarea
@@ -253,7 +253,7 @@ export default function ContactPage() {
                 <motion.div variants={fadeUp} className="pt-1">
                   <button
                     type="submit"
-                    className="w-full bg-terracotta text-white font-dm-sans font-semibold px-8 py-4 rounded-xl hover:bg-warm-brown transition-colors duration-300"
+                    className="w-full bg-gold text-dark-green font-dm-sans font-semibold px-8 py-4 rounded-xl hover:bg-light-gold transition-colors duration-300"
                   >
                     Send Message
                   </button>
@@ -284,10 +284,10 @@ function ContactRow({
       href={href}
       className="flex items-center gap-4 group w-fit"
     >
-      <div className="w-11 h-11 rounded-full bg-warm-cream border border-warm-brown/15 flex items-center justify-center text-warm-brown group-hover:text-terracotta group-hover:border-terracotta/30 transition-colors duration-200 shrink-0">
+      <div className="w-11 h-11 rounded-full bg-cream border border-forest-green/15 flex items-center justify-center text-forest-green group-hover:text-gold group-hover:border-gold/30 transition-colors duration-200 shrink-0">
         {icon}
       </div>
-      <span className="font-dm-sans text-base text-warm-brown group-hover:text-terracotta transition-colors duration-200">
+      <span className="font-dm-sans text-base text-forest-green group-hover:text-gold transition-colors duration-200">
         {label}
       </span>
     </a>
@@ -309,7 +309,7 @@ function SocialButton({
       aria-label={label}
       target="_blank"
       rel="noopener noreferrer"
-      className="w-11 h-11 rounded-full border border-warm-brown/20 flex items-center justify-center text-warm-brown hover:border-terracotta hover:text-terracotta hover:bg-terracotta/5 transition-colors duration-200"
+      className="w-11 h-11 rounded-full border border-forest-green/20 flex items-center justify-center text-forest-green hover:border-gold hover:text-gold hover:bg-gold/5 transition-colors duration-200"
     >
       {children}
     </a>

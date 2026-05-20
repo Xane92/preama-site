@@ -9,11 +9,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        "warm-cream": "#FFF8F0",
-        "warm-brown": "#5C3D2E",
-        terracotta: "#C96B4F",
-        "soft-gold": "#D4A853",
-        charcoal: "#2B2B2B",
+        cream: "#F5EFE0",
+        gold: "#C9A84C",
+        "forest-green": "#1B3A1E",
+        "light-gold": "#D4B86A",
+        "dark-green": "#142B16",
       },
       fontFamily: {
         playfair: ["var(--font-playfair)", "Georgia", "serif"],
